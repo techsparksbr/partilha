@@ -1,1 +1,48 @@
-Partilha  (EN): Partilha — Local-first double-entry ledger and deterministic revenue split engine.Tagline (PT): Partilha — Razão contábil (ledger) de dupla entrada local-first e motor determinístico de divisão de receitas.🇺🇸 EnglishProject Description / Reach & ImpactPartilha (by TechSparks) is a planned open-source, local-first double-entry ledger and deterministic revenue split engine designed for SaaS, micro-SaaS, and multi-party platforms.Early-stage product teams and independent developers typically face an awkward choice: either build fragile, mutable balance updates (UPDATE balance = ...) that break auditability under refunds, partial payouts, and rounding residuals, or adopt heavy enterprise financial systems long before they need them. Partilha aims to fill that middle ground with a lightweight, append-only ledger core, deterministic split rules, idempotency keys, and an outbox pattern for reliable webhooks—running out of the box with PostgreSQL or in-memory for fast local testing.How will you use the subscription for your project?We will use the Claude subscription to accelerate the design, implementation, and verification of Partilha from its pre-code stage to a production-ready v0.1 open-source release. Specifically, we plan to use it for:Architecture & Invariant Design: Refining the append-only double-entry data model, idempotency key semantics, outbox pattern for reliable webhook delivery, and deterministic rounding rules (ensuring zero cent drift across multi-party splits, refunds, and partial payouts).Core Implementation & Storage Adapters: Accelerating the build of the core ledger engine along with both the PostgreSQL transactional adapter and the zero-dependency in-memory adapter for fast local testing.Rigorous Financial Testing: Generating comprehensive unit, integration, and property-based test suites to verify accounting invariants (e.g., $\sum \text{debits} = \sum \text{credits}$ under concurrent retries, reversals, and edge-case rounding).Documentation & Developer Experience: Writing clear architectural decision records (ADRs), runnable 60-second quickstart examples (via Docker Compose), API documentation, and well-scoped "good first issue" guides to onboard early open-source contributors.Short Version (for tight character limits):We will use the Claude subscription to take Partilha from pre-code to v0.1 by accelerating the architecture of our append-only double-entry ledger, building the PostgreSQL and in-memory adapters, generating rigorous tests for financial invariants (idempotency, refunds, and zero-drift rounding), and writing clear documentation and quickstart examples for early contributors.🇧🇷 PortuguêsDescrição do Projeto / Alcance e ImpactoPartilha (por TechSparks) é um projeto open-source planejado de razão contábil (ledger) de dupla entrada local-first e motor determinístico de divisão de receitas (split engine), projetado para SaaS, micro-SaaS e plataformas multi-partes.Equipes em estágio inicial e desenvolvedores independentes costumam enfrentar uma escolha difícil: ou constroem atualizações de saldo frágeis e mutáveis (UPDATE balance = ...) que quebram a auditabilidade diante de estornos, repasses parciais e resíduos de arredondamento, ou adotam sistemas financeiros corporativos pesados muito antes de precisar deles. O Partilha busca preencher essa lacuna com um núcleo leve e append-only, regras determinísticas de divisão, chaves de idempotência e o padrão outbox para webhooks confiáveis — funcionando prontamente com PostgreSQL ou em memória para testes locais rápidos.Como você usará a assinatura no seu projeto?Usaremos a assinatura do Claude para acelerar o design, a implementação e a verificação do Partilha, levando o projeto do estágio pré-código até uma versão v0.1 open-source pronta para produção. Especificamente, planejamos utilizá-la para:Arquitetura e Design de Invariantes: Refinar o modelo de dados de dupla entrada (append-only), a semântica das chaves de idempotência, o padrão outbox para entrega confiável de webhooks e as regras determinísticas de arredondamento (garantindo zero perda de centavos em divisões multi-partes, estornos e repasses parciais).Implementação do Core e Adaptadores de Persistência: Acelerar a construção do motor principal do ledger, juntamente com o adaptador transacional para PostgreSQL e o adaptador em memória sem dependências para testes locais rápidos.Testes Financeiros Rigorosos: Gerar suítes abrangentes de testes unitários, de integração e baseados em propriedades (property-based tests) para verificar invariantes contábeis (ex.: $\sum \text{débitos} = \sum \text{créditos}$ sob retentativas concorrentes, estornos e casos extremos de arredondamento).Documentação e Experiência do Desenvolvedor (DX): Escrever registros de decisão arquitetural (ADRs) claros, exemplos executáveis de início rápido em 60 segundos (via Docker Compose), documentação de API e guias de "good first issue" bem definidos para integrar os primeiros contribuidores open-source.Versão Curta (para limites rígidos de caracteres):Usaremos a assinatura do Claude para levar o Partilha do estágio pré-código à v0.1, acelerando a arquitetura do nosso ledger de dupla entrada (append-only), construindo os adaptadores PostgreSQL e em memória, gerando testes rigorosos para invariantes contábeis (idempotência, estornos e arredondamento exato) e escrevendo documentação e exemplos práticos para os primeiros contribuidores.
+# Partilha
+
+**Local-first double-entry ledger and deterministic revenue split engine.**
+
+> Built by [TechSparks](https://github.com/techsparksbr) — *Status: Pre-code / v0.1 Planning*
+
+---
+
+## Why Partilha?
+
+Early-stage SaaS, micro-SaaS, and multi-party platforms often face an awkward choice:
+- Build fragile, mutable balance updates (`UPDATE balance = ...`) that break auditability under refunds, partial payouts, rounding residuals, and retries.
+- Adopt heavy enterprise financial systems long before they need them.
+
+**Partilha** bridges that gap with a lightweight, append-only double-entry ledger core, deterministic split rules, idempotency keys, and an outbox pattern for reliable webhooks—running out of the box with **PostgreSQL** or **in-memory** for fast local testing.
+
+## Core Design Goals
+
+- **Append-only double-entry ledger:** Every credit, debit, refund, and adjustment is an immutable entry (`sum(debits) == sum(credits)`).
+- **Deterministic split engine:** Support for percentage, fixed, capped splits, and explicit rounding residual handling.
+- **Idempotency by default:** Safe retries for webhook and API integrations.
+- **Outbox pattern:** Reliable event publishing without distributed transaction headaches.
+- **Local-first DX:** Run the full test suite and simulations locally with zero external dependencies.
+
+## Roadmap (v0.1)
+
+- [ ] Core domain model (`Account`, `Entry`, `Transaction`, `SplitRule`)
+- [ ] In-memory adapter & deterministic rounding tests
+- [ ] PostgreSQL adapter with strict constraints & migrations
+- [ ] Outbox pattern + webhook dispatcher sample
+- [ ] Runnable 60-second Docker Compose demo (sale, fee, split, refund)
+- [ ] Comprehensive documentation of financial invariants
+
+## How Claude Sponsorship Accelerates Partilha
+
+We plan to use the subscription to accelerate the initial v0.1 build by:
+- Designing and stress-testing edge cases in financial invariants (rounding, partial refunds, idempotency).
+- Generating thorough unit/integration test suites and property-based test scenarios.
+- Reviewing architecture docs, API ergonomics, and contributor guides.
+- Creating clear starter examples and `good first issue` specs for new contributors.
+
+## Contributing
+
+Partilha is currently in the planning phase. Contributions, feedback on the architecture, and suggestions are very welcome—feel free to open an issue or start a discussion.
+
+## License
+
+[MIT](./LICENSE) © TechSparks
